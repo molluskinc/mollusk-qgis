@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-core:
+    # The HTTP, batching and mapping logic is pure Python: tested without QGIS, on the Pythons QGIS ships.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest ruff
+      - run: ruff check . && ruff format --check .
+      - run: python -m pytest tests/core
+
+  qgis:
+    # Everything, inside the official QGIS images: the oldest supported (3.28, Qt5), the LTR (Qt5) and the
+    # newest (Qt6). The API is a local fake server; QGIS's own network stack talks to it.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["qgis/qgis:release-3_28", "qgis/qgis:ltr", "qgis/qgis:latest"]
+    steps:
+      - name: Free disk space for the QGIS image
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+      - run: make test-qgis QGIS_IMAGE=${{ matrix.image }}
+
+  zip:
+    runs-on: ubuntu-24.04
+    needs: [lint-and-core]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mollusk_geocoder-zip
+          path: dist/*.zip

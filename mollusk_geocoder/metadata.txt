@@ -1,0 +1,25 @@
+# Plugin metadata, as https://plugins.qgis.org/docs/metadata asks.
+[general]
+name=Mollusk Geocoder
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Geocode and reverse geocode US addresses with Mollusk Geocoder: whole tables through the bulk API, and single addresses from the search bar.
+about=Mollusk Geocoder turns US addresses into points (rooftop, address point, parcel, interpolated range, street, ZIP or city precision) and points into addresses, from public parcel, footprint and address data.
+    The plugin adds a "Mollusk" provider to the Processing Toolbox with two algorithms, "Geocode table" (a table or layer of addresses to a point layer with every input attribute and the match fields: precision, confidence, formatted address, notes and more) and "Reverse geocode points" (a point layer to addresses), and a search bar filter: type "mg" and an address to zoom to it.
+    Rows are sent through the bulk endpoints in calls sized to your key's rate limit, with a record estimate before each run, progress and cancel.
+    An API key is required (a free plan is available at https://accounts.mollusk.io). Every address or point sent is one record of your plan. The key is stored in the QGIS authentication database, encrypted with your master password. No extra Python packages are needed.
+version=0.1.0
+author=Mollusk, Inc.
+email=info@mollusk.io
+homepage=https://github.com/molluskinc/mollusk-qgis
+tracker=https://github.com/molluskinc/mollusk-qgis/issues
+repository=https://github.com/molluskinc/mollusk-qgis
+tags=geocoding,geocoder,reverse geocoding,address,addresses,united states,usa,parcel,processing,locator
+category=Vector
+icon=icon.png
+experimental=True
+deprecated=False
+hasProcessingProvider=yes
+server=False
+changelog=0.1.0 - First release: Geocode table and Reverse geocode points (Processing), search bar filter, API key in the QGIS authentication database.

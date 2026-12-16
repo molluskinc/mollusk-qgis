@@ -1,0 +1,18 @@
+# Tooling only: the plugin itself is installed from its ZIP, not with pip.
+[project]
+name = "mollusk-qgis"
+version = "0.1.0"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]  # keep typing.Optional/Dict for Python 3.9 readers
