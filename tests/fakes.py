@@ -42,6 +42,8 @@ def answer_ok(lat: float = 30.0, lon: float = -97.0, **kw: Any) -> Dict[str, Any
         "lon": lon,
         "confidence": 0.95,
         "county_fips": "99001",
+        # The H3 cell of (30, -97); a stand-in for other points (only its form matters here).
+        "h3": "8f489e464c15925",
         "address": {
             "house_number": "10",
             "street": "Main St",
