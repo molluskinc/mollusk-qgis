@@ -3,6 +3,7 @@ import math
 
 from mollusk_geocoder.core.mapping import (
     OUTPUT_FIELD_NAMES,
+    OUTPUT_FIELDS,
     answer_point,
     answer_to_attributes,
     build_geocode_item,
@@ -77,6 +78,7 @@ def test_answer_to_attributes_ok():
     assert json.loads(attrs["mg_corrections"])[0]["field"] == "zip"
     assert attrs["mg_parcel_id"] == "99001.12-0034" and attrs["mg_mollusk_parcel_id"] == "mp_1"
     assert attrs["mg_error"] is None and attrs["mg_candidates"] is None
+    assert attrs["mg_h3"] == "8f489e464c15925"
 
 
 def test_answer_to_attributes_ambiguous_and_error():
@@ -87,11 +89,17 @@ def test_answer_to_attributes_ambiguous_and_error():
         "notes": ["statewide_search"],
     }
     attrs = answer_to_attributes(a)
-    assert attrs["mg_code"] == "AMBIGUOUS" and attrs["mg_lat"] is None
+    assert attrs["mg_code"] == "AMBIGUOUS" and attrs["mg_lat"] is None and attrs["mg_h3"] is None
     assert "c1.ZZ" in attrs["mg_candidates"]
     assert answer_point(a) is None
     err = answer_to_attributes(None, "bad_request")
-    assert err["mg_error"] == "bad_request" and err["mg_code"] is None
+    assert err["mg_error"] == "bad_request" and err["mg_code"] is None and err["mg_h3"] is None
+
+
+def test_new_output_fields_are_appended():
+    # Users' layers and scripts read the mg_* fields by position: new ones only ever go at the end.
+    assert OUTPUT_FIELD_NAMES[-2:] == ["mg_error", "mg_h3"]
+    assert OUTPUT_FIELDS[-1][1] == "str"
 
 
 def test_answer_point():

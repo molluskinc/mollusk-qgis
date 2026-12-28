@@ -122,6 +122,7 @@ def test_geocode_table_single_field(server, provider, api_key):
     ok = feats[0]
     assert ok["mg_code"] == "keep" and ok["mg_code_2"] == "OK" and ok["mg_accuracy"] == "rooftop"
     assert ok["mg_confidence"] == pytest.approx(0.95)
+    assert names[-1] == "mg_h3" and ok["mg_h3"] == "8f489e464c15925"
     assert ok.geometry().asPoint().y() == pytest.approx(30.0)
     empty = feats[25]
     assert empty["mg_error"] == "empty_input" and empty.geometry().isNull()
@@ -229,6 +230,7 @@ def test_reverse_points_from_web_mercator(server, provider, api_key):
     a = feats["a"]
     assert a["mg_accuracy"] == "nearest_address" and a["mg_distance_m"] == pytest.approx(3.5)
     assert a["mg_lat"] == pytest.approx(30.0, abs=0.01) and a["mg_lon"] == pytest.approx(-97.03, abs=0.01)
+    assert a["mg_h3"] == "8f489e464c15925"
     assert a.geometry().asPoint().x() == pytest.approx(-10801469.34)
     assert feats["empty"]["mg_error"] == "empty_input"
     bulk = [r for r in server.requests() if r["path"] == "/v1/reverse/bulk"]

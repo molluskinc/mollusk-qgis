@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 ADDRESS_PARTS = ("address", "street", "unit", "city", "county", "state", "zip")
 
 # Output fields added to every row: (name, type, description). Types: "str", "float", "int".
+# New fields go only at the end: users' layers and scripts read them by position.
 OUTPUT_FIELDS: List[Tuple[str, str, str]] = [
     ("mg_code", "str", "OK, APPROXIMATE, AMBIGUOUS, NO_MATCH, UNSUPPORTED or BAD_ADDRESS; empty when not answered"),
     (
@@ -36,6 +37,7 @@ OUTPUT_FIELDS: List[Tuple[str, str, str]] = [
     ("mg_corrections", "str", "JSON list of what differs between the input and the match"),
     ("mg_candidates", "str", "JSON list of candidates of an AMBIGUOUS answer"),
     ("mg_error", "str", "Why the row has no answer: bad_request, empty_input, not_answered, ..."),
+    ("mg_h3", "str", "H3 cell (resolution 15) of the point, 15 lower-case hex digits"),
 ]
 OUTPUT_FIELD_NAMES = [f[0] for f in OUTPUT_FIELDS]
 
@@ -116,6 +118,7 @@ def answer_to_attributes(answer: Optional[Mapping[str, Any]], error: str = "") -
         mg_mollusk_parcel_id=answer.get("mollusk_parcel_id"),
         mg_corrections=json.dumps(answer["corrections"]) if answer.get("corrections") else None,
         mg_candidates=json.dumps(answer["candidates"]) if answer.get("candidates") else None,
+        mg_h3=answer.get("h3"),
     )
     return out
 

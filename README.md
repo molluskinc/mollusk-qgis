@@ -60,6 +60,7 @@ has gets `_2`):
 | `mg_corrections` | JSON: what differs between the input and the match |
 | `mg_candidates` | JSON: the candidates of an `AMBIGUOUS` answer |
 | `mg_error` | Why a row has no answer: `empty_input` (nothing to look up, not sent), `bad_request` (the API refused the item, not counted), `not_answered` or `internal` (sent twice without an answer, not counted) |
+| `mg_h3` | The H3 cell (resolution 15) of the point, 15 lower-case hex digits; empty without a point |
 
 Rows without a point keep their attributes and have no geometry.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New last output field `mg_h3` (Geocode table and Reverse geocode points): the H3 cell (resolution 15) of the
+  point as 15 lower-case hex digits; NULL without a point.
+
 ## 0.1.0 (unreleased)
 
 - Processing provider "Mollusk": Geocode table and Reverse geocode points, through the bulk endpoints in calls
